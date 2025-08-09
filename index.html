@@ -1,0 +1,381 @@
+<meta charset="UTF-8" />
+<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<title>[DA/OM] Slide de Admissão</title>
+    <link rel="icon" type="image/x-icon" href="https://i.imgur.com/3f1qAHn.png">
+<link rel="stylesheet" href="css.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;900&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Hanken Grotesk', sans-serif;
+     background: linear-gradient(45deg, #181818 15%, #272014 50%, #181818 75%);
+      background-size: 200% 200%;
+      background-attachment: fixed;
+      animation: gradientAnimation 15s ease infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    @keyframes gradientAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+     body::after {
+            content: "";
+            position: fixed;
+            bottom: 0;
+            right: -400px;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.imgur.com/RV4oF2w.png');
+            background-repeat: no-repeat;
+            background-position: right bottom;
+            background-size: contain;
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+    .main-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        width: 100vw;
+    }
+
+    .container {
+        max-width: 480px;
+        margin: 40px auto 0 auto;
+        padding: 32px 28px 24px 28px;
+        background: rgba(34, 40, 49, 0.98);
+        border-radius: 18px;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+        color: #F4F4F4;
+        border: 1.5px solid #C5A45B;
+        position: relative;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 350px;
+        margin: 0 auto;
+    }
+
+    .card {
+        background: #232526;
+        padding: 32px 24px 24px 24px;
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        margin-bottom: 18px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #C5A45B;
+        text-align: center;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .slide-info {
+        font-size: 1.18em;
+        color: #FFD700;
+        margin-bottom: 18px;
+        font-weight: bold;
+        text-align: center;
+        letter-spacing: 0.5px;
+    }
+
+    .emblema-container {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 18px;
+    }
+
+    .emblema-container img {
+   max-width: 50px;
+        max-height: 50px;
+        border-radius: 50%;
+        border: none;
+        background: none;
+        box-shadow: none;
+    }
+
+    .label-container {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 15px;
+        text-align: left;
+    }
+
+    label {
+        font-size: 1.1em;
+        color: #C5A45B;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    input[type="text"],
+    select {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+        padding: 13px 14px;
+        border-radius: 10px;
+        border: 1.5px solid #C5A45B;
+        font-size: 1.05em;
+        background-color: #232526;
+        color: #F4F4F4;
+        transition: border 0.3s, background 0.3s;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+        border-color: #FFD700;
+        background: #2A2A2A;
+        outline: none;
+        box-shadow: 0 4px 12px rgba(197, 164, 91, 0.3);
+    }
+
+    input[type="button"], input[type="submit"] {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+        background: linear-gradient(90deg, #C5A45B 60%, #8b7345 100%);
+        color: #232526;
+        padding: 16px 0;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.15em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s, color 0.3s;
+        box-shadow: 0 2px 8px rgba(197,164,91,0.08);
+    }
+
+    input[type="button"]:hover, input[type="submit"]:hover {
+        background: linear-gradient(90deg, #6f5c38 60%, #453920 100%);
+        color: #181818;
+    }
+
+    .message {
+        font-size: 1.1em;
+        color: #7f8c8d;
+        margin-top: 20px;
+        font-weight: 400;
+    }
+
+    .footer {
+        background: transparent;
+        color: #C5A45B;
+        text-align: center;
+        padding: 18px 0 10px 0;
+        font-size: 1.08em;
+        font-family: 'Poppins', sans-serif;
+        margin-top: 24px;
+        position: static;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .footer strong {
+        font-weight: bold;
+        color: #FFD700;
+    }
+
+    html, body {
+        height: 100%;
+        width: 100%;
+    }
+
+    @media (max-width: 600px) {
+        .container {
+            padding: 20px;
+            min-height: 0;
+        }
+        h1 {
+            font-size: 1.1em;
+        }
+    }
+</style><div class="main-wrapper">
+    <div class="container">
+
+    <div class="main_tittle">
+
+    <div class="emblema-container">
+        <img alt="Emblema"
+            src="https://i.imgur.com/3f1qAHn.png" />
+    </div>
+
+    <div class="slide-info">
+        [OM] Slide de Admissão
+    </div>
+
+    <div class="label-container">
+        <label for="nick">Nick:</label> <input required="" placeholder="Digite o Nick do destinatário" name="nick"
+            id="nick" type="text" />
+    </div>
+
+    <div class="button" id="enviar">
+        <input type="button" value="ENVIAR MENSAGEM" onclick="fill_mp()">
+    </div>
+    <div class="button" style="display: none;" id="enviar_dis">
+        <input type="submit" value="Enviando...Aguarde!" disabled="">
+    </div>
+
+    <div id="msg" class="message"></div>
+
+</div></div>
+<footer class="footer">
+    <p>Desenvolvido por <strong>???JUKA</strong></p>
+    <p>Todos os direitos reservados à <strong>Ordem Militar</strong></p>
+</footer>
+</div>
+<textarea style="display: none;" id="fa-generated-message"></textarea>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://forumeiros.github.io/assets/src/form-generator/form-replace.js" type="text/javascript"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+<script>
+
+    $(document).ready(function () {
+        $('#select_options').on('change', function () {
+            $(".card").hide();
+            $("#" + $(this).val()).show();
+        }).change();
+        const urlParams = new URLSearchParams(window.location.search).forEach(function (x, y) {
+            if (y == 'auto_sent' && x == "sim") { fill_mp() } else if (y != 'auto_sent') { document.getElementById(y).value = x }
+        });
+    })
+    $("#enviar_mp").submit(function (event) {
+        event.preventDefault();
+        fill_mp(event)
+    });
+
+    function fill_mp() {
+        var isValid = true;
+
+        // Verifica se o campo #nick está vazio
+        if ($('#nick').val().trim() === "") {
+            isValid = false;
+        }
+
+        if (isValid) {
+            document.getElementById('enviar').style.display = 'none';
+            document.getElementById('enviar_dis').style.display = 'flex';
+            var lista = $("#nick").val().replaceAll(' ', '').replaceAll('/', ' / ').split(' / ');
+            var message = `[table style="line-height: 0.2em;   width: 100%; border-radius: 15px; border: none!important; overflow: hidden; line-height: 0.7em; margin: 0 auto;" bgcolor="#162823"]
+[tr style="overflow: hidden; border: none !important;"][td style="border: none!important; overflow: hidden; padding: 14px"][img]https://i.imgur.com/7bG7MXG.png[/img]
+
+[table style="width: 100%; border-radius: 15px; border: none!important; overflow: hidden; position: relative; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); z-index: 1;line-height: 0.8em; margin: 0 auto;" bgcolor="#2C5046"][tr style="overflow: hidden; border: none !important;"][td style="border: none!important; overflow: hidden; padding: 10px"]
+[table style="width: 100%; border-radius: 15px; border: none!important; overflow: hidden; position: relative; z-index: 1; line-height: 1.4em; margin: 0 auto;" bgcolor="E4E6E4"]
+[tr style="overflow: hidden; border: none !important;"][td style="border: none!important; overflow: hidden;padding:0px"][table style="width: 100%; border-radius: 15px; border: none!important; overflow: hidden; position: relative; z-index: 1; line-height: 1.4em; margin: 0 auto;" bgcolor="E4E6E4"]
+[tr style="overflow: hidden; border: none !important;"][td style="border: none!important; overflow: hidden;padding:0px"][table style="width: 30%; border-radius: 0 0 15px 15px; border: none!important; overflow: hidden; position: relative; z-index: 1; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); line-height: 1.4em; margin: 0 auto;" bgcolor="#2C5046"][tr style="overflow: hidden; border: none !important;"][td style="border: none!important; overflow: hidden; padding: 12px; text-align: center"][color=#ffffff][b][size=15][OM] TESTE DE ADMISSÃO[/size][/b][/color][/td][/tr][/table][/td][/tr][/table]
+
+[justify][center][font=Poppins]Olá, [b]{USERNAME}[/b]! :)[/center]
+
+[center][size=13]Seja bem-vindo ao teste de admissão da Ordem Militar.
+A partir de agora, deverá acessar o slide oficial de admissão, que contém todas as instruções necessárias para o seu exame de admissão à subcompanhia. A leitura atenta do conteúdo é indispensável para garantir que sua entrada ocorra de forma correta e alinhada com os princípios da Ordem Militar.[/size][/center][/font][/justify]
+
+[center][table style="border-color: black; border-radius: 10px; overflow: hidden; width: 80%;" bgcolor="#2C5046" border="1"][tr][td]
+[table style="border-color: black; border-radius: 10px; overflow: hidden; width: 100%;" bgcolor="#162823" border="1"][tr][td][url=https://docs.google.com/presentation/d/1LbQQj5HRe4AdnYyhTpD0YvaqlwrrCqrVOku_4wEA_J0/edit?slide=id.g2ecb403790f_0_1#slide=id.g2ecb403790f_0_1][b][color=#ffffff][font=Poppins]Clique aqui e descubra seu próximo destino![/font][/color][/b][/url][/td][/tr][/table][/td][/tr][/table][/center]
+
+[/td][/tr][/table][/td][/tr][/table][/td][/tr][/table]`;
+            lista.forEach(function (n) {
+                send_MP("[OM] Slide de Admissão!", n, message);
+            });
+            location.href = "https://policiarcc.com/privmsg?folder=inbox";
+        } else {
+            alert('Preencha todos os campos!');
+        }
+        return isValid;
+    }
+
+
+    function create_exp(motivo) {
+        var autor = $('#autor').val();
+        var nick = $('#nick').val();
+        var verbal_atividade_r = $('#verbal_atividade_r').val();
+
+        // Calcular a data de amanhã
+
+        var tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        var data_amanha = tomorrow.getDate();
+        if (data_amanha < 10) { data_amanha = '0' + data_amanha };
+        const meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+        var mes_amanha = meses[tomorrow.getMonth()];
+        var ano_amanha = tomorrow.getFullYear();
+        var data_formatada = data_amanha + ' ' + mes_amanha + ' ' + ano_amanha;
+
+
+        // Definindo a variável message com base na opção selecionada
+        var message = `[table style="line-height: 0.2em;   width: 100%; border-radius: 15px; border: none!important; overflow: hidden; line-height: 0.7em; margin: 0 auto;" bgcolor="#162823"]
+[tr style="overflow: hidden; border: none !important;"][td style="border: none!important; overflow: hidden; padding: 14px"][img]https://i.imgur.com/7bG7MXG.png[/img]
+
+[table style="width: 100%; border-radius: 15px; border: none!important; overflow: hidden; position: relative; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); z-index: 1;line-height: 0.8em; margin: 0 auto;" bgcolor="#2C5046"][tr style="overflow: hidden; border: none !important;"][td style="border: none!important; overflow: hidden; padding: 10px"]
+[table style="width: 100%; border-radius: 15px; border: none!important; overflow: hidden; position: relative; z-index: 1; line-height: 1.4em; margin: 0 auto;" bgcolor="E4E6E4"]
+[tr style="overflow: hidden; border: none !important;"][td style="border: none!important; overflow: hidden;padding:0px"][table style="width: 100%; border-radius: 15px; border: none!important; overflow: hidden; position: relative; z-index: 1; line-height: 1.4em; margin: 0 auto;" bgcolor="E4E6E4"]
+[tr style="overflow: hidden; border: none !important;"][td style="border: none!important; overflow: hidden;padding:0px"][table style="width: 30%; border-radius: 0 0 15px 15px; border: none!important; overflow: hidden; position: relative; z-index: 1; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); line-height: 1.4em; margin: 0 auto;" bgcolor="#2C5046"][tr style="overflow: hidden; border: none !important;"][td style="border: none!important; overflow: hidden; padding: 12px; text-align: center"][color=#ffffff][b][size=15][OM] TESTE DE ADMISSÃO[/size][/b][/color][/td][/tr][/table][/td][/tr][/table]
+
+[justify][center][font=Poppins]Olá, [b]{USERNAME}[/b]! :)[/center]
+
+[center][size=13]Seja bem-vindo ao teste de admissão da Ordem Militar.
+A partir de agora, deverá acessar o slide oficial de admissão, que contém todas as instruções necessárias para o seu exame de admissão à subcompanhia. A leitura atenta do conteúdo é indispensável para garantir que sua entrada ocorra de forma correta e alinhada com os princípios da Ordem Militar.[/size][/center][/font][/justify]
+
+[center][table style="border-color: black; border-radius: 10px; overflow: hidden; width: 80%;" bgcolor="#2C5046" border="1"][tr][td]
+[table style="border-color: black; border-radius: 10px; overflow: hidden; width: 100%;" bgcolor="#162823" border="1"][tr][td][url=https://docs.google.com/presentation/d/1LbQQj5HRe4AdnYyhTpD0YvaqlwrrCqrVOku_4wEA_J0/edit?slide=id.g2ecb403790f_0_1#slide=id.g2ecb403790f_0_1][b][color=#ffffff][font=Poppins]Clique aqui e descubra seu próximo destino![/font][/color][/b][/url][/td][/tr][/table][/td][/tr][/table][/center]
+
+[/td][/tr][/table][/td][/tr][/table][/td][/tr][/table]`;
+
+        return (message);
+    }
+    function send_MP(title, user, message) {
+        jQuery.post('/privmsg', {
+            folder: 'inbox',
+            mode: 'post',
+            post: '1',
+            username: user,
+            subject: title,
+            message: message
+        }).done(function () {
+            console.log("Mensagem Privada enviada para " + user);
+        }).fail(function () {
+            console.log("Erro");
+        })
+    }
+    function retorna_horario() {
+        var horario = new Date();
+        horario.setMinutes(horario.getMinutes() + horario.getTimezoneOffset() - 180);
+        var data_hoje = horario.getDate();
+        if (data_hoje < 10) { data_hoje = '0' + data_hoje };
+        const meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+        var mes_hoje = meses[horario.getMonth()];
+        var ano_hoje = horario.getFullYear();
+        var retornar = data_hoje + ' ' + mes_hoje + ' ' + ano_hoje;
+
+        return retornar;
+    }
+</script>
